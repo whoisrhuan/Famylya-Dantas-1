@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famylya Dantas Móveis</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8C96D;--gold-dim:rgba(201,168,76,0.15);--black:#0A0A0A;--black-mid:#111111;--black-soft:#1A1A1A;--white:#FAF8F4;--gray:#888}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+@media(pointer:fine){*{cursor:none}.cursor{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .15s ease;transform:translate(-50%,-50%)}.cursor-ring{width:36px;height:36px;border:1px solid rgba(201,168,76,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .35s ease,opacity .3s;transform:translate(-50%,-50%)}}
+@media(pointer:coarse){.cursor,.cursor-ring{display:none}}
+.section-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,64px);font-weight:300;line-height:1.1;margin-bottom:40px}
+.section-title em{font-style:italic;color:var(--gold)}
+.btn-gold{background:var(--gold);color:var(--black);padding:14px 36px;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;border-radius:2px;transition:background .3s,transform .2s;display:inline-block}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-ghost{color:var(--white);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;transition:color .3s}
+.btn-ghost::after{content:'→';transition:transform .3s}
+.btn-ghost:hover{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+/* FLOATING SOCIAL */
+.floating-social{position:fixed;bottom:24px;right:20px;z-index:1000;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.float-btn{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:50px;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.5px;box-shadow:0 4px 20px rgba(0,0,0,.5);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.float-btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.float-btn svg{width:20px;height:20px;flex-shrink:0}
+.float-whatsapp{background:#25D366;color:#fff}
+.float-instagram{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+@media(max-width:360px){.float-label{display:none}.float-btn{padding:14px;border-radius:50%}}
+/* HEADER */
+header{position:fixed;top:0;width:100%;z-index:100;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;transition:background .4s,padding .4s}
+header.scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(20px);padding:14px 6%;border-bottom:1px solid rgba(201,168,76,.12)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:2px;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold);font-weight:600}
+nav ul{list-style:none;display:flex;align-items:center;gap:36px}
+nav a{text-decoration:none;color:var(--gray);font-size:13px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s}
+nav a:hover{color:var(--gold)}
+.nav-cta a{background:transparent;border:1px solid var(--gold);color:var(--gold)!important;padding:10px 22px;border-radius:2px;font-size:12px!important;letter-spacing:2px;transition:background .3s,color .3s!important}
+.nav-cta a:hover{background:var(--gold);color:var(--black)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--gold);border-radius:2px;transition:transform .3s,opacity .3s}
+@media(max-width:768px){nav{display:none}.hamburger{display:flex}}
+/* MOBILE MENU */
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(10,10,10,.97);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--white);text-decoration:none;letter-spacing:2px;transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-menu-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--gold);font-size:32px;cursor:pointer}
+.mobile-social{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.mobile-social a{font-size:13px!important;padding:12px 22px;border-radius:50px;font-family:'DM Sans',sans-serif!important;font-weight:500!important;letter-spacing:.5px!important;display:flex!important;align-items:center;gap:8px}
+.mobile-social svg{width:18px;height:18px}
+.mobile-social .ms-wa{background:#25D366;color:#fff!important}
+.mobile-social .ms-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff!important}
+/* HERO */
+.hero{height:100vh;min-height:600px;display:flex;align-items:flex-end;padding:0 6% 10%;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 40%,rgba(201,168,76,.08) 0%,transparent 60%),linear-gradient(160deg,#0a0a0a 0%,#111111 100%)}
+.hero-line{position:absolute;top:0;right:18%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(201,168,76,.3) 40%,transparent)}
+.hero-number{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-size:clamp(100px,18vw,200px);font-weight:300;color:rgba(201,168,76,.04);line-height:1;letter-spacing:-10px;user-select:none}
+.hero-content{position:relative;max-width:700px}
+.hero-tag{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+.hero-tag::before{content:'';display:block;width:40px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,90px);font-weight:300;line-height:1.05;letter-spacing:-1px;margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:15px;color:var(--gray);line-height:1.7;max-width:440px;margin-bottom:40px}
+.hero-buttons{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+@media(max-width:768px){.hero{padding:0 5% 16%}.hero-line{display:none}.hero-buttons{flex-direction:column;align-items:flex-start;gap:16px}.btn-gold{width:100%;text-align:center}}
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);padding:18px 0;background:var(--black-mid)}
+.marquee-track{display:flex;align-items:center;gap:48px;animation:marquee 20s linear infinite;width:max-content}
+.marquee-track span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+.marquee-track .dot{width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* PRODUTOS */
+#produtos{padding:100px 6%;background:var(--black-soft)}
+.produtos-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:20px}
+.produtos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px}
+.produto-card{background:var(--black-mid);overflow:hidden;transition:transform .4s;border:1px solid rgba(201,168,76,.05)}
+.produto-card:hover{transform:translateY(-4px)}
+.produto-card:hover .produto-img{background:rgba(201,168,76,.08)}
+.produto-img{height:220px;display:flex;align-items:center;justify-content:center;font-size:64px;background:rgba(255,255,255,.02);transition:background .4s}
+.produto-info{padding:24px}
+.produto-cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.produto-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:8px}
+.produto-desc{font-size:13px;color:var(--gray)}
+@media(max-width:768px){#produtos{padding:70px 5%}.produtos-header{flex-direction:column;align-items:flex-start}}
+/* SOBRE */
+#sobre{padding:100px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.sobre-visual{position:relative;height:500px}
+.sobre-img-main{width:100%;height:100%;background:var(--black-soft);border:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;font-size:100px}
+.sobre-img-accent{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--black);font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;padding:20px 28px;letter-spacing:2px}
+.sobre-accent-line{position:absolute;top:-20px;left:-20px;width:80px;height:80px;border-top:2px solid var(--gold);border-left:2px solid var(--gold)}
+.sobre-text p{font-size:15px;color:var(--gray);line-height:1.8;margin-bottom:16px}
+.sobre-stats{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;padding-top:40px;border-top:1px solid rgba(201,168,76,.15)}
+.stat-number{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--gold)}
+.stat-label{font-size:12px;color:var(--gray);letter-spacing:1px}
+@media(max-width:900px){#sobre{grid-template-columns:1fr}.sobre-visual{height:300px}}
+@media(max-width:768px){#sobre{padding:70px 5%;gap:50px}}
+/* CONTATO */
+#contato{padding:100px 6%;background:var(--black-mid);text-align:center}
+#contato .section-title{margin-bottom:16px}
+.contato-sub{color:var(--gray);font-size:16px;max-width:400px;margin:0 auto 48px}
+.contato-buttons{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:60px}
+.btn-whatsapp,.btn-instagram{display:inline-flex;align-items:center;gap:12px;padding:16px 32px;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1px;border-radius:4px;transition:transform .2s,box-shadow .2s}
+.btn-whatsapp:hover,.btn-instagram:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.btn-whatsapp svg,.btn-instagram svg{width:20px;height:20px}
+.btn-whatsapp{background:#25D366;color:#fff}
+.btn-instagram{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.contato-info{display:flex;justify-content:center;gap:60px;flex-wrap:wrap}
+.contato-item-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.contato-item-value{font-size:16px;color:var(--white)}
+@media(max-width:768px){#contato{padding:70px 5% 100px}.contato-info{gap:30px}}
+/* FOOTER */
+footer{padding:40px 6%;border-top:1px solid rgba(201,168,76,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+footer p{font-size:13px;color:var(--gray)}
+@media(max-width:768px){footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- FLOATING SOCIAL -->
+<div class="floating-social">
+  <a href="https://wa.me/5521974446387" class="float-btn float-whatsapp" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="float-label">WhatsApp</span>
+  </a>
+  <a href="https://www.instagram.com/famylyadantasmoveis/" class="float-btn float-instagram" target="_blank" rel="noopener" aria-label="Abrir Instagram">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    <span class="float-label">Instagram</span>
+  </a>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="logo">Famylya <span>Dantas Móveis</span></a>
+  <nav>
+    <ul>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li class="nav-cta"><a href="https://wa.me/5521974446387" target="_blank" rel="noopener">Fale conosco</a></li>
+    </ul>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose" aria-label="Fechar menu">✕</button>
+  <a href="#produtos" class="menu-link">Produtos</a>
+  <a href="#sobre" class="menu-link">Sobre</a>
+  <a href="#contato" class="menu-link">Contato</a>
+  <div class="mobile-social">
+    <a href="https://wa.me/5521974446387" class="ms-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a href="https://www.instagram.com/famylyadantasmoveis/" class="ms-ig" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram
+    </a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-number">01</div>
+  <div class="hero-content">
+    <div class="hero-tag">Coleção 2026</div>
+    <h1>Espaços que contam <em>a sua</em> história.</h1>
+    <p>Móveis de alto padrão com design atemporal. Cada peça criada para transformar ambientes comuns em lugares extraordinários.</p>
+    <div class="hero-buttons">
+      <a href="#produtos" class="btn-gold">Ver Coleção</a>
+      <a href="#contato" class="btn-ghost">Fale conosco</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Design Exclusivo</span><div class="dot"></div>
+    <span>Madeira Nobre</span><div class="dot"></div>
+    <span>Entrega Rápida</span><div class="dot"></div>
+    <span>Feito no Brasil</span><div class="dot"></div>
+    <span>Garantia de Qualidade</span><div class="dot"></div>
+    <span>Home Office</span><div class="dot"></div>
+    <span>Design Exclusivo</span><div class="dot"></div>
+    <span>Madeira Nobre</span><div class="dot"></div>
+    <span>Entrega Rápida</span><div class="dot"></div>
+    <span>Feito no Brasil</span><div class="dot"></div>
+    <span>Garantia de Qualidade</span><div class="dot"></div>
+    <span>Home Office</span><div class="dot"></div>
+  </div>
+</div>
+
+<!-- PRODUTOS -->
+<section id="produtos">
+  <div class="produtos-header reveal">
+    <div>
+      <div class="section-label">Coleção</div>
+      <h2 class="section-title">Móveis que <em>melhoram</em><br>qualquer ambiente.</h2>
+    </div>
+    <a href="#contato" class="btn-ghost">Ver tudo</a>
+  </div>
+  <div class="produtos-grid reveal">
+    <div class="produto-card">
+      <div class="produto-img">🛋️</div>
+      <div class="produto-info">
+        <div class="produto-cat">Sala de Estar</div>
+        <div class="produto-name">Sofá Imperial</div>
+        <div class="produto-desc">Couro natural com estrutura em mogno</div>
+      </div>
+    </div>
+    <div class="produto-card">
+      <div class="produto-img">🪑</div>
+      <div class="produto-info">
+        <div class="produto-cat">Home Office</div>
+        <div class="produto-name">Cadeira Executiva</div>
+        <div class="produto-desc">Ergonomia e elegância para o seu trabalho</div>
+      </div>
+    </div>
+    <div class="produto-card">
+      <div class="produto-img">🛏️</div>
+      <div class="produto-info">
+        <div class="produto-cat">Quarto</div>
+        <div class="produto-name">Cama Prêmium</div>
+        <div class="produto-desc">Cabeceira estofada em veludo italiano</div>
+      </div>
+    </div>
+    <div class="produto-card">
+      <div class="produto-img">🪞</div>
+      <div class="produto-info">
+        <div class="produto-cat">Acessórios</div>
+        <div class="produto-name">Espelho Dourado</div>
+        <div class="produto-desc">Moldura em latão com acabamento artesanal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-visual reveal">
+    <div class="sobre-img-main">🏠</div>
+    <div class="sobre-img-accent">Desde 2010</div>
+    <div class="sobre-accent-line"></div>
+  </div>
+  <div class="sobre-text reveal">
+    <div class="section-label">Nossa história</div>
+    <h2 class="section-title">Tradição e <em>sofisticação</em><br>em cada detalhe.</h2>
+    <p>Nascemos da paixão por criar espaços que refletem a personalidade de quem vive neles. Cada móvel é escolido, com o máximo cuidado.</p>
+    <p>Da escolha da matéria-prima ao acabamento final, garantimos que cada peça chegue à sua casa com a qualidade que você merece.</p>
+    <div class="sobre-stats">
+      <div><div class="stat-number">10+</div><div class="stat-label">Anos de experiência</div></div>
+      <div><div class="stat-number">5k</div><div class="stat-label">Clientes satisfeitos</div></div>
+      <div><div class="stat-number">500+</div><div class="stat-label">Modelos disponíveis</div></div>
+      <div><div class="stat-number">RJ</div><div class="stat-label">Entrega em quase todo estado</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="reveal">
+    <div class="section-label">Contato</div>
+    <h2 class="section-title">Pronto para transformar <em>o seu lar?</em></h2>
+    <p class="contato-sub">Fale com nossa equipe e receba um atendimento personalizado.</p>
+    <div class="contato-buttons">
+      <a href="https://wa.me/5521974446387" class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chamar no WhatsApp
+      </a>
+      <a href="https://www.instagram.com/famylyadantasmoveis/" class="btn-instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Ver no Instagram
+      </a>
+    </div>
+    <div class="contato-info">
+      <div class="contato-item"><div class="contato-item-label">WhatsApp</div><div class="contato-item-value">(21) 97444-6387</div></div>
+      <div class="contato-item"><div class="contato-item-label">Instagram</div><div class="contato-item-value">@famylyadantasmoveis</div></div>
+      <div class="contato-item"><div class="contato-item-label">Cidade</div><div class="contato-item-value">Nova Iguaçu, RJ</div></div>
+      <div class="contato-item"><div class="contato-item-label">Atendimento</div><div class="contato-item-value">Seg – Sex, 9h às 19h. Sáb, 9h à 16h </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Famylya <span>Dantas</span></div>
+  <p>© 2025 Famylya Dantas Móveis. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  if(cursor&&ring){
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+    const animate=()=>{rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animate)};
+    animate();
+  }
+  const header=document.getElementById('header');
+  window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>60));
+  const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu'),menuClose=document.getElementById('menuClose');
+  hamburger.addEventListener('click',()=>mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('.menu-link').forEach(l=>l.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+  const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*100)})},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+});
+</script>
+</body>
+</html>
